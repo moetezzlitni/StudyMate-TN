@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251f">
+  <meta name="description" content="A free study planner, grade calculator and focus timer for students.">
+  <title>StudyMate TN — Your study space</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">S</span> StudyMate<span class="dot">.</span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview">⌂ <span>Overview</span></button>
+        <button class="nav-link" data-view="planner">▦ <span>Study planner</span></button>
+        <button class="nav-link" data-view="grades">∑ <span>Grade calculator</span></button>
+        <button class="nav-link" data-view="focus">◷ <span>Focus timer</span></button>
+      </nav>
+      <div class="side-bottom"><span class="offline"><i></i> Works offline</span><p>Made for students.<br><small>No account. No pressure.</small></p><small class="copyright">STUDYMATE TN · OPEN SOURCE</small></div>
+    </aside>
+    <main>
+      <header class="topbar"><div class="mobile-brand">S StudyMate<span class="dot">.</span></div><div class="crumb">Workspace <span>/</span> <b id="crumb">Overview</b></div><label class="language">Language <select id="language"><option value="en">EN</option><option value="fr">FR</option></select></label></header>
+
+      <section class="view active" id="overview">
+        <div class="welcome"><div><p class="eyebrow">YOUR PERSONAL STUDY SPACE</p><h1>Make today <em>count.</em></h1><p class="muted">A little progress every day adds up. What are we working on?</p></div><div class="date-chip" id="today-date"></div></div>
+        <div class="stats">
+          <article class="stat"><span>Tasks to do</span><strong id="stat-tasks">0</strong><small>Keep your momentum</small></article>
+          <article class="stat"><span>Completed</span><strong id="stat-done">0</strong><small>Every step matters</small></article>
+          <article class="stat"><span>Subjects tracked</span><strong id="stat-subjects">0</strong><small>Stay on top of classes</small></article>
+        </div>
+        <div class="columns">
+          <article class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR NEXT STEPS</p><h2>Upcoming tasks</h2></div><button class="link-button" data-go="planner">View planner ↗</button></div><div id="upcoming-list" class="task-list"><p class="empty">No tasks yet. Add your first task in the planner.</p></div></article>
+          <article class="panel inspiration"><div class="quote-mark">“</div><p class="quote">You don't have to be perfect. You just have to keep showing up.</p><hr><small>A NOTE TO YOUR FUTURE SELF</small><div class="momentum"><div><span>YOUR DAILY MOMENTUM</span><b id="progress-label">0%</b></div><div class="progress"><i id="progress-bar"></i></div></div></article>
+        </div>
+        <div class="quick"><div><p class="eyebrow">QUICK ACCESS</p><h2>Pick up where you left off</h2></div><div class="quick-grid"><button data-go="planner"><b>＋ Add a task</b><small>Plan your next session</small></button><button data-go="grades"><b>∑ Check your grades</b><small>Know where you stand</small></button><button data-go="focus"><b>◷ Start focusing</b><small>One thing at a time</small></button></div></div>
+      </section>
+
+      <section class="view" id="planner">
+        <div class="page-heading"><p class="eyebrow">STAY ORGANIZED</p><h1>Study planner<span class="dot">.</span></h1><p class="muted">Turn big goals into small, manageable steps.</p></div>
+        <article class="panel"><div class="panel-head"><div><h2>Add a task</h2><p class="muted">Keep it simple. What's your next step?</p></div></div><form id="task-form" class="task-form">
+          <label class="field grow">Task title<input id="task-title" maxlength="90" placeholder="e.g. Revise Java inheritance" required></label>
+          <label class="field">Subject<input id="task-subject" maxlength="40" placeholder="e.g. Java"></label>
+          <label class="field">Due date<input id="task-date" type="date" required></label>
+          <label class="field">Priority<select id="task-priority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select></label>
+          <button class="primary" type="submit">＋ Add task</button>
+        </form></article>
+        <div class="toolbar"><div><h2>Your tasks</h2><small class="muted" id="task-count">0 tasks</small></div><div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="active">To do</button><button class="filter" data-filter="done">Completed</button></div></div>
+        <article class="panel"><div id="all-tasks" class="task-list"><p class="empty">Your planner is clear. Add a task above to get started.</p></div></article>
+      </section>
+
+      <section class="view" id="grades">
+        <div class="page-heading"><p class="eyebrow">UNDERSTAND YOUR PROGRESS</p><h1>Grade calculator<span class="dot">.</span></h1><p class="muted">Estimate your weighted average and what you need on the next assessment.</p></div>
+        <div class="grade-grid"><article class="panel"><h2>Assessment marks</h2><p class="muted">Add each mark with its coefficient or weight.</p><form id="grade-form" class="grade-form">
+          <label class="field">Assessment<input id="grade-name" maxlength="45" placeholder="e.g. Midterm exam" required></label>
+          <div class="two-fields"><label class="field">Mark / 20<input id="grade-mark" type="number" min="0" max="20" step="0.01" placeholder="14" required></label><label class="field">Coefficient<input id="grade-weight" type="number" min="0.01" max="100" step="0.01" value="1" required></label></div>
+          <button class="primary" type="submit">＋ Add mark</button></form><div id="grade-list" class="grade-list"><p class="empty">No marks added yet.</p></div></article>
+          <article class="panel result"><p class="eyebrow">YOUR CURRENT AVERAGE</p><div class="average" id="average">—<small>/20</small></div><p class="muted" id="average-note">Add marks to calculate your weighted average.</p><hr><h3>What do I need next?</h3><p class="muted">Target average: 10/20</p><label class="field">Next assessment coefficient<input id="next-weight" type="number" min="0.01" step="0.01" value="1"></label><p id="needed-result" class="needed">Add marks and a valid coefficient first.</p></article></div>
+      </section>
+
+      <section class="view" id="focus">
+        <div class="page-heading"><p class="eyebrow">ONE THING AT A TIME</p><h1>Focus timer<span class="dot">.</span></h1><p class="muted">Give one task your full attention. You can do this.</p></div>
+        <article class="panel timer-panel"><div class="timer-tabs"><button class="focus-tab active" data-minutes="25">Focus · 25 min</button><button class="focus-tab" data-minutes="5">Short break · 5 min</button><button class="focus-tab" data-minutes="15">Long break · 15 min</button></div><div class="timer-ring"><div><span id="timer">25:00</span><small id="timer-mode">FOCUS SESSION</small></div></div><p id="timer-status" class="muted">Ready when you are</p><div class="timer-actions"><button class="primary" id="timer-start">Start session</button><button class="secondary" id="timer-reset">Reset</button></div><p class="timer-tip">Tip: choose one small goal before you start.</p></article>
+      </section>
+      <footer>StudyMate TN · Built for learning, one session at a time.</footer>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
