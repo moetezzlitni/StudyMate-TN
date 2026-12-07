@@ -1,28 +1,48 @@
-# StudyMate TN
+# StudyMate TN — Student OS
 
-A free, offline-friendly study toolkit for university students.
+A multilingual, offline-first academic workspace for university students. Built with plain HTML, CSS and JavaScript: no framework, build step, server, account or subscription required.
 
-## Features
-- Study planner with subjects, due dates, priorities, completion and filters.
-- Weighted grade calculator using marks out of 20 and assessment coefficients.
-- Pomodoro timer with 25-minute focus, 5-minute short break and 15-minute long break.
-- Local-first storage with browser localStorage. No account, server or build step.
-- Responsive layout for desktop and mobile.
+## What is included
+
+- **Dashboard:** semester overview, upcoming tasks, completion rate and focus time.
+- **Courses:** organize modules, course codes, semester labels and coefficients.
+- **Planner:** task lists with due dates, course links, priorities and completion filters.
+- **Exam tracker:** exam dates, times and countdown labels.
+- **Weekly timetable:** add and organize class or study blocks by day.
+- **Smart notes:** searchable notes linked to courses.
+- **Flashcards:** active-recall cards with answer reveal and review tracking.
+- **Gradebook:** weighted averages out of 20, grouped by course.
+- **Focus room:** 25-minute focus, 5-minute short break and 15-minute long break timer.
+- **Analytics:** task completion and focus-session summaries.
+- **Settings:** dark mode, JSON export/import and local data reset.
+- **Languages:** complete interface dictionaries for English, French and Arabic, with RTL layout for Arabic.
 
 ## Run locally
-Clone or download the repository, then open `index.html` in a modern browser. Alternatively run `python -m http.server 8000` and visit http://localhost:8000.
+
+1. Download or clone this repository.
+2. Open `index.html` in a modern browser.
+
+For a local server, run `python -m http.server 8000` in the project folder and open `http://localhost:8000`.
 
 ## Publish with GitHub Pages
-In repository Settings → Pages, select Deploy from a branch, choose `main` and `/(root)`, then save.
 
-## Privacy
-Tasks and grades stay in local browser storage on the device. StudyMate does not send them to a server. Clearing browser site data removes the saved workspace.
+In repository **Settings → Pages**, select **Deploy from a branch**, choose `main` and `/(root)`, then save. GitHub will provide the public website URL after deployment.
 
-## Current limitations
-The app is currently English-first with a basic French navigation switch. Full French translations and Arabic RTL support are planned. Data does not sync between devices, and grade estimates may differ from official university rules.
+## Data and privacy
+
+StudyMate stores your information in the browser's localStorage. There is no backend and no analytics tracking. Data does not sync between devices. Use **Settings → Export backup** before clearing browser data or changing devices. Imported backups replace the current local workspace.
+
+## Important notes
+
+- The gradebook calculates weighted averages from the marks and weights entered. University grading rules can vary; confirm official coefficients and pass requirements with your institution.
+- The focus timer records a session when a 25-minute focus block completes.
+- The app is designed to work offline after the files have loaded once, but it does not currently include a service worker or installable PWA manifest.
+- Arabic RTL layout is supported; some browser-native date/time controls may retain their browser-specific direction.
 
 ## Contributing
-Good first contributions: complete French and Arabic translations, add grade-calculation tests, implement JSON export/import, and improve accessibility. Please open an issue before large changes.
+
+Useful contributions include automated tests, CSV export, recurring tasks, calendar sync, improved accessibility, and an installable PWA. Please open an issue before large changes.
 
 ## License
-MIT. See [LICENSE](LICENSE).
+
+MIT — see [LICENSE](LICENSE).
