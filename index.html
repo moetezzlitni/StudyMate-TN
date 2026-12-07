@@ -1,73 +1,114 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10251f">
-  <meta name="description" content="A free study planner, grade calculator and focus timer for students.">
-  <title>StudyMate TN — Your study space</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251f"><meta name="description" content="StudyMate TN — a multilingual student operating system for planning, learning and academic progress.">
+<title>StudyMate TN — Student OS</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="shell">
-    <aside class="sidebar">
-      <a class="brand" href="#"><span class="brand-mark">S</span> StudyMate<span class="dot">.</span></a>
-      <p class="side-label">WORKSPACE</p>
-      <nav aria-label="Main navigation">
-        <button class="nav-link active" data-view="overview">⌂ <span>Overview</span></button>
-        <button class="nav-link" data-view="planner">▦ <span>Study planner</span></button>
-        <button class="nav-link" data-view="grades">∑ <span>Grade calculator</span></button>
-        <button class="nav-link" data-view="focus">◷ <span>Focus timer</span></button>
-      </nav>
-      <div class="side-bottom"><span class="offline"><i></i> Works offline</span><p>Made for students.<br><small>No account. No pressure.</small></p><small class="copyright">STUDYMATE TN · OPEN SOURCE</small></div>
-    </aside>
-    <main>
-      <header class="topbar"><div class="mobile-brand">S StudyMate<span class="dot">.</span></div><div class="crumb">Workspace <span>/</span> <b id="crumb">Overview</b></div><label class="language">Language <select id="language"><option value="en">EN</option><option value="fr">FR</option></select></label></header>
-
-      <section class="view active" id="overview">
-        <div class="welcome"><div><p class="eyebrow">YOUR PERSONAL STUDY SPACE</p><h1>Make today <em>count.</em></h1><p class="muted">A little progress every day adds up. What are we working on?</p></div><div class="date-chip" id="today-date"></div></div>
-        <div class="stats">
-          <article class="stat"><span>Tasks to do</span><strong id="stat-tasks">0</strong><small>Keep your momentum</small></article>
-          <article class="stat"><span>Completed</span><strong id="stat-done">0</strong><small>Every step matters</small></article>
-          <article class="stat"><span>Subjects tracked</span><strong id="stat-subjects">0</strong><small>Stay on top of classes</small></article>
-        </div>
-        <div class="columns">
-          <article class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR NEXT STEPS</p><h2>Upcoming tasks</h2></div><button class="link-button" data-go="planner">View planner ↗</button></div><div id="upcoming-list" class="task-list"><p class="empty">No tasks yet. Add your first task in the planner.</p></div></article>
-          <article class="panel inspiration"><div class="quote-mark">“</div><p class="quote">You don't have to be perfect. You just have to keep showing up.</p><hr><small>A NOTE TO YOUR FUTURE SELF</small><div class="momentum"><div><span>YOUR DAILY MOMENTUM</span><b id="progress-label">0%</b></div><div class="progress"><i id="progress-bar"></i></div></div></article>
-        </div>
-        <div class="quick"><div><p class="eyebrow">QUICK ACCESS</p><h2>Pick up where you left off</h2></div><div class="quick-grid"><button data-go="planner"><b>＋ Add a task</b><small>Plan your next session</small></button><button data-go="grades"><b>∑ Check your grades</b><small>Know where you stand</small></button><button data-go="focus"><b>◷ Start focusing</b><small>One thing at a time</small></button></div></div>
-      </section>
-
-      <section class="view" id="planner">
-        <div class="page-heading"><p class="eyebrow">STAY ORGANIZED</p><h1>Study planner<span class="dot">.</span></h1><p class="muted">Turn big goals into small, manageable steps.</p></div>
-        <article class="panel"><div class="panel-head"><div><h2>Add a task</h2><p class="muted">Keep it simple. What's your next step?</p></div></div><form id="task-form" class="task-form">
-          <label class="field grow">Task title<input id="task-title" maxlength="90" placeholder="e.g. Revise Java inheritance" required></label>
-          <label class="field">Subject<input id="task-subject" maxlength="40" placeholder="e.g. Java"></label>
-          <label class="field">Due date<input id="task-date" type="date" required></label>
-          <label class="field">Priority<select id="task-priority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select></label>
-          <button class="primary" type="submit">＋ Add task</button>
-        </form></article>
-        <div class="toolbar"><div><h2>Your tasks</h2><small class="muted" id="task-count">0 tasks</small></div><div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="active">To do</button><button class="filter" data-filter="done">Completed</button></div></div>
-        <article class="panel"><div id="all-tasks" class="task-list"><p class="empty">Your planner is clear. Add a task above to get started.</p></div></article>
-      </section>
-
-      <section class="view" id="grades">
-        <div class="page-heading"><p class="eyebrow">UNDERSTAND YOUR PROGRESS</p><h1>Grade calculator<span class="dot">.</span></h1><p class="muted">Estimate your weighted average and what you need on the next assessment.</p></div>
-        <div class="grade-grid"><article class="panel"><h2>Assessment marks</h2><p class="muted">Add each mark with its coefficient or weight.</p><form id="grade-form" class="grade-form">
-          <label class="field">Assessment<input id="grade-name" maxlength="45" placeholder="e.g. Midterm exam" required></label>
-          <div class="two-fields"><label class="field">Mark / 20<input id="grade-mark" type="number" min="0" max="20" step="0.01" placeholder="14" required></label><label class="field">Coefficient<input id="grade-weight" type="number" min="0.01" max="100" step="0.01" value="1" required></label></div>
-          <button class="primary" type="submit">＋ Add mark</button></form><div id="grade-list" class="grade-list"><p class="empty">No marks added yet.</p></div></article>
-          <article class="panel result"><p class="eyebrow">YOUR CURRENT AVERAGE</p><div class="average" id="average">—<small>/20</small></div><p class="muted" id="average-note">Add marks to calculate your weighted average.</p><hr><h3>What do I need next?</h3><p class="muted">Target average: 10/20</p><label class="field">Next assessment coefficient<input id="next-weight" type="number" min="0.01" step="0.01" value="1"></label><p id="needed-result" class="needed">Add marks and a valid coefficient first.</p></article></div>
-      </section>
-
-      <section class="view" id="focus">
-        <div class="page-heading"><p class="eyebrow">ONE THING AT A TIME</p><h1>Focus timer<span class="dot">.</span></h1><p class="muted">Give one task your full attention. You can do this.</p></div>
-        <article class="panel timer-panel"><div class="timer-tabs"><button class="focus-tab active" data-minutes="25">Focus · 25 min</button><button class="focus-tab" data-minutes="5">Short break · 5 min</button><button class="focus-tab" data-minutes="15">Long break · 15 min</button></div><div class="timer-ring"><div><span id="timer">25:00</span><small id="timer-mode">FOCUS SESSION</small></div></div><p id="timer-status" class="muted">Ready when you are</p><div class="timer-actions"><button class="primary" id="timer-start">Start session</button><button class="secondary" id="timer-reset">Reset</button></div><p class="timer-tip">Tip: choose one small goal before you start.</p></article>
-      </section>
-      <footer>StudyMate TN · Built for learning, one session at a time.</footer>
-    </main>
+<div class="app-shell">
+<aside class="sidebar">
+  <a class="brand" href="#" aria-label="StudyMate home"><span class="brand-mark">S</span><span>StudyMate<span class="brand-dot">.</span></span></a>
+  <div class="workspace-label" data-i18n="workspace">WORKSPACE</div>
+  <nav id="navigation" aria-label="Main navigation">
+    <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span><span data-i18n="dashboard">Dashboard</span></button>
+    <button class="nav-link" data-view="courses"><span class="nav-icon">▤</span><span data-i18n="courses">Courses</span></button>
+    <button class="nav-link" data-view="planner"><span class="nav-icon">☷</span><span data-i18n="planner">Planner</span></button>
+    <button class="nav-link" data-view="exams"><span class="nav-icon">◷</span><span data-i18n="exams">Exams</span></button>
+    <button class="nav-link" data-view="timetable"><span class="nav-icon">▦</span><span data-i18n="timetable">Timetable</span></button>
+    <button class="nav-link" data-view="notes"><span class="nav-icon">▧</span><span data-i18n="notes">Notes</span></button>
+    <button class="nav-link" data-view="flashcards"><span class="nav-icon">▱</span><span data-i18n="flashcards">Flashcards</span></button>
+    <button class="nav-link" data-view="grades"><span class="nav-icon">∑</span><span data-i18n="grades">Grades</span></button>
+    <button class="nav-link" data-view="focus"><span class="nav-icon">◉</span><span data-i18n="focus">Focus room</span></button>
+    <button class="nav-link" data-view="analytics"><span class="nav-icon">⌁</span><span data-i18n="analytics">Analytics</span></button>
+  </nav>
+  <div class="sidebar-bottom"><div class="offline-pill"><i></i><span data-i18n="offline">Offline-first</span></div><p data-i18n="madeFor">Made for ambitious students.</p><small>STUDYMATE TN · OPEN SOURCE</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="mobile-title">StudyMate<span class="brand-dot">.</span></div><div class="breadcrumbs"><span data-i18n="workspace">WORKSPACE</span><b>/</b><strong id="current-page">Dashboard</strong></div><div class="top-actions"><label class="language-label"><span data-i18n="language">Language</span><select id="language"><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option></select></label><button class="icon-button" id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">◐</button></div></header>
+<div class="content">
+<section class="view active" id="dashboard">
+  <div class="hero"><div><p class="eyebrow" data-i18n="studentWorkspace">YOUR STUDENT WORKSPACE</p><h1><span data-i18n="welcomeTitle">Build your next</span> <em data-i18n="greatSemester">great semester.</em></h1><p class="subline" data-i18n="welcomeSub">Your courses, plans and progress — all in one calm place.</p></div><div class="today-chip" id="today-label"></div></div>
+  <div class="metric-grid">
+    <article class="metric-card"><span data-i18n="activeCourses">Active courses</span><strong id="metric-courses">0</strong><small data-i18n="acrossYourSemester">Across your semester</small></article>
+    <article class="metric-card"><span data-i18n="openTasks">Open tasks</span><strong id="metric-tasks">0</strong><small data-i18n="smallSteps">Small steps, big progress</small></article>
+    <article class="metric-card"><span data-i18n="upcomingExams">Upcoming exams</span><strong id="metric-exams">0</strong><small data-i18n="stayPrepared">Stay prepared</small></article>
+    <article class="metric-card accent-metric"><span data-i18n="studyTime">Study time</span><strong id="metric-hours">0h</strong><small data-i18n="focusSessionsTotal">Total focus sessions</small></article>
   </div>
-  <div id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+  <div class="dashboard-grid">
+    <article class="panel"><div class="panel-heading"><div><p class="eyebrow" data-i18n="yourAgenda">YOUR AGENDA</p><h2 data-i18n="nextUp">Coming up next</h2></div><button class="text-action" data-go="planner" data-i18n="seePlanner">Open planner →</button></div><div id="dashboard-agenda" class="stack-list"></div></article>
+    <article class="panel quote-panel"><div class="quote-symbol">“</div><p class="quote" data-i18n="quote">Consistency beats intensity when intensity is not consistent.</p><div class="quote-footer"><span data-i18n="dailyReminder">A DAILY REMINDER</span><strong id="completion-rate">0%</strong></div><div class="meter"><i id="completion-meter"></i></div></article>
+  </div>
+  <div class="section-title"><div><p class="eyebrow" data-i18n="quickActions">QUICK ACTIONS</p><h2 data-i18n="makeProgress">Make some progress</h2></div></div>
+  <div class="quick-grid"><button data-go="planner"><b>＋ <span data-i18n="addTask">Add a task</span></b><small data-i18n="breakItDown">Break work into steps</small></button><button data-go="notes"><b>▧ <span data-i18n="writeNote">Write a note</span></b><small data-i18n="captureIdeas">Capture what you learn</small></button><button data-go="flashcards"><b>▱ <span data-i18n="reviewCards">Review flashcards</span></b><small data-i18n="activeRecall">Practice active recall</small></button><button data-go="focus"><b>◉ <span data-i18n="startFocus">Start a focus session</span></b><small data-i18n="protectAttention">Protect your attention</small></button></div>
+</section>
+
+<section class="view" id="courses">
+  <div class="page-heading"><p class="eyebrow" data-i18n="academicStructure">ACADEMIC STRUCTURE</p><h1 data-i18n="myCourses">My courses<span class="brand-dot">.</span></h1><p class="subline" data-i18n="coursesSub">Organize modules, coefficients and semester goals.</p></div>
+  <article class="panel"><h2 data-i18n="createCourse">Create a course</h2><form id="course-form" class="form-grid"><label class="field"><span data-i18n="courseName">Course name</span><input id="course-name" maxlength="70" required placeholder="e.g. Object-oriented programming"></label><label class="field"><span data-i18n="courseCode">Course code</span><input id="course-code" maxlength="20" placeholder="e.g. JAVA2"></label><label class="field"><span data-i18n="coefficient">Coefficient</span><input id="course-coef" type="number" min="0.1" step="0.1" value="1"></label><label class="field"><span data-i18n="semester">Semester</span><select id="course-semester"><option value="S1">S1</option><option value="S2">S2</option><option value="Annual">Annual</option></select></label><button class="primary" type="submit" data-i18n="createCourse">Create course</button></form></article>
+  <div class="section-title"><div><h2 data-i18n="yourCourses">Your courses</h2><p class="subline" id="course-count">0</p></div></div><div id="course-list" class="course-grid"></div>
+</section>
+
+<section class="view" id="planner">
+  <div class="page-heading"><p class="eyebrow" data-i18n="planWithPurpose">PLAN WITH PURPOSE</p><h1 data-i18n="studyPlanner">Study planner<span class="brand-dot">.</span></h1><p class="subline" data-i18n="plannerSub">A clear list turns stress into action.</p></div>
+  <article class="panel"><h2 data-i18n="newTask">New task</h2><form id="task-form" class="form-grid"><label class="field wide"><span data-i18n="taskTitle">Task title</span><input id="task-title" maxlength="100" required placeholder="e.g. Finish inheritance exercises"></label><label class="field"><span data-i18n="course">Course</span><select id="task-course"><option value="">—</option></select></label><label class="field"><span data-i18n="dueDate">Due date</span><input id="task-date" type="date" required></label><label class="field"><span data-i18n="priority">Priority</span><select id="task-priority"><option value="normal" data-i18n="normal">Normal</option><option value="high" data-i18n="high">High</option><option value="low" data-i18n="low">Low</option></select></label><button class="primary" type="submit" data-i18n="addTask">Add task</button></form></article>
+  <div class="toolbar"><div><h2 data-i18n="allTasks">All tasks</h2><small class="subline" id="task-count">0</small></div><div class="filters"><button class="filter active" data-task-filter="all" data-i18n="all">All</button><button class="filter" data-task-filter="open" data-i18n="open">Open</button><button class="filter" data-task-filter="done" data-i18n="completed">Completed</button></div></div><article class="panel"><div id="task-list" class="stack-list"></div></article>
+</section>
+
+<section class="view" id="exams">
+  <div class="page-heading"><p class="eyebrow" data-i18n="prepareAhead">PREPARE AHEAD</p><h1 data-i18n="examTracker">Exam tracker<span class="brand-dot">.</span></h1><p class="subline" data-i18n="examSub">Know what's coming and give yourself time to prepare.</p></div>
+  <article class="panel"><h2 data-i18n="addExam">Add an exam</h2><form id="exam-form" class="form-grid"><label class="field"><span data-i18n="examTitle">Exam title</span><input id="exam-title" required maxlength="80" placeholder="e.g. Java final exam"></label><label class="field"><span data-i18n="course">Course</span><select id="exam-course"><option value="">—</option></select></label><label class="field"><span data-i18n="examDate">Exam date</span><input id="exam-date" type="date" required></label><label class="field"><span data-i18n="examTime">Time</span><input id="exam-time" type="time"></label><button class="primary" type="submit" data-i18n="saveExam">Save exam</button></form></article>
+  <div class="section-title"><h2 data-i18n="upcomingExams">Upcoming exams</h2></div><div id="exam-list" class="exam-grid"></div>
+</section>
+
+<section class="view" id="timetable">
+  <div class="page-heading"><p class="eyebrow" data-i18n="weeklyRhythm">WEEKLY RHYTHM</p><h1 data-i18n="timetableTitle">Timetable<span class="brand-dot">.</span></h1><p class="subline" data-i18n="timetableSub">Build a realistic weekly rhythm for classes and study blocks.</p></div>
+  <article class="panel"><h2 data-i18n="addTimeBlock">Add a time block</h2><form id="slot-form" class="form-grid"><label class="field"><span data-i18n="activity">Activity</span><input id="slot-title" required maxlength="70" placeholder="e.g. Algorithms lecture"></label><label class="field"><span data-i18n="day">Day</span><select id="slot-day"><option value="1" data-i18n="monday">Monday</option><option value="2" data-i18n="tuesday">Tuesday</option><option value="3" data-i18n="wednesday">Wednesday</option><option value="4" data-i18n="thursday">Thursday</option><option value="5" data-i18n="friday">Friday</option><option value="6" data-i18n="saturday">Saturday</option><option value="0" data-i18n="sunday">Sunday</option></select></label><label class="field"><span data-i18n="startTime">Start</span><input id="slot-start" type="time" value="08:00" required></label><label class="field"><span data-i18n="endTime">End</span><input id="slot-end" type="time" value="09:00" required></label><label class="field"><span data-i18n="course">Course</span><select id="slot-course"><option value="">—</option></select></label><button class="primary" type="submit" data-i18n="addBlock">Add block</button></form></article>
+  <div id="timetable-grid" class="week-grid"></div>
+</section>
+
+<section class="view" id="notes">
+  <div class="page-heading"><p class="eyebrow" data-i18n="knowledgeBase">YOUR KNOWLEDGE BASE</p><h1 data-i18n="smartNotes">Smart notes<span class="brand-dot">.</span></h1><p class="subline" data-i18n="notesSub">Keep useful explanations, ideas and summaries searchable.</p></div>
+  <article class="panel"><h2 data-i18n="createNote">Create a note</h2><form id="note-form" class="form-grid"><label class="field"><span data-i18n="noteTitle">Title</span><input id="note-title" required maxlength="90" placeholder="e.g. Java inheritance summary"></label><label class="field"><span data-i18n="course">Course</span><select id="note-course"><option value="">—</option></select></label><label class="field wide"><span data-i18n="noteContent">Your note</span><textarea id="note-content" rows="4" maxlength="10000" required placeholder="Write your explanation, examples or questions..."></textarea></label><button class="primary" type="submit" data-i18n="saveNote">Save note</button></form></article>
+  <div class="toolbar"><h2 data-i18n="yourNotes">Your notes</h2><input class="search-input" id="note-search" type="search" placeholder="Search notes..."></div><div id="note-list" class="note-grid"></div>
+</section>
+
+<section class="view" id="flashcards">
+  <div class="page-heading"><p class="eyebrow" data-i18n="activeRecall">ACTIVE RECALL</p><h1 data-i18n="flashcardStudio">Flashcard studio<span class="brand-dot">.</span></h1><p class="subline" data-i18n="flashSub">Turn facts and concepts into questions you can practice.</p></div>
+  <article class="panel"><h2 data-i18n="createFlashcard">Create a flashcard</h2><form id="card-form" class="form-grid"><label class="field"><span data-i18n="course">Course</span><select id="card-course"><option value="">—</option></select></label><label class="field wide"><span data-i18n="question">Question / front</span><textarea id="card-front" rows="2" required maxlength="500" placeholder="What is polymorphism?"></textarea></label><label class="field wide"><span data-i18n="answer">Answer / back</span><textarea id="card-back" rows="2" required maxlength="1000" placeholder="The ability of an object to take many forms..."></textarea></label><button class="primary" type="submit" data-i18n="addCard">Add flashcard</button></form></article>
+  <div class="study-area"><div class="panel study-card" id="study-card"><span class="eyebrow" data-i18n="readyToReview">READY TO REVIEW</span><div id="card-face" data-i18n="noCards">Add flashcards to start studying.</div><button class="secondary" id="flip-card" disabled data-i18n="showAnswer">Show answer</button></div><div class="study-controls"><button class="secondary" id="card-again" disabled data-i18n="studyAgain">Study again</button><button class="primary" id="card-known" disabled data-i18n="iKnowThis">I know this ✓</button><span id="card-progress" class="subline"></span></div></div>
+  <div class="section-title"><h2 data-i18n="yourDeck">Your deck</h2></div><div id="card-list" class="stack-list"></div>
+</section>
+
+<section class="view" id="grades">
+  <div class="page-heading"><p class="eyebrow" data-i18n="academicProgress">ACADEMIC PROGRESS</p><h1 data-i18n="gradebook">Gradebook<span class="brand-dot">.</span></h1><p class="subline" data-i18n="gradesSub">Track assessments and calculate weighted averages out of 20.</p></div>
+  <article class="panel"><h2 data-i18n="recordAssessment">Record an assessment</h2><form id="grade-form" class="form-grid"><label class="field"><span data-i18n="assessment">Assessment</span><input id="grade-title" required maxlength="70" placeholder="e.g. Midterm"></label><label class="field"><span data-i18n="course">Course</span><select id="grade-course"><option value="">—</option></select></label><label class="field"><span data-i18n="markOut20">Mark / 20</span><input id="grade-mark" type="number" min="0" max="20" step="0.01" required></label><label class="field"><span data-i18n="weight">Weight</span><input id="grade-weight" type="number" min="0.01" step="0.01" value="1" required></label><button class="primary" type="submit" data-i18n="saveMark">Save mark</button></form></article>
+  <div class="grade-overview"><article class="metric-card"><span data-i18n="overallAverage">Overall average</span><strong id="overall-average">—</strong><small>/20</small></article><article class="metric-card"><span data-i18n="targetAverage">Target average</span><strong>10/20</strong><small data-i18n="commonPassTarget">Common pass target — check your rules</small></article></div>
+  <div id="grade-course-list" class="grade-course-list"></div>
+</section>
+
+<section class="view" id="focus">
+  <div class="page-heading"><p class="eyebrow" data-i18n="deepWork">DEEP WORK</p><h1 data-i18n="focusRoom">Focus room<span class="brand-dot">.</span></h1><p class="subline" data-i18n="focusSub">Protect your attention. One session, one meaningful task.</p></div>
+  <article class="panel focus-panel"><div class="focus-modes"><button class="focus-mode active" data-minutes="25" data-i18n="focus25">Focus · 25 min</button><button class="focus-mode" data-minutes="5" data-i18n="shortBreak">Short break · 5 min</button><button class="focus-mode" data-minutes="15" data-i18n="longBreak">Long break · 15 min</button></div><div class="timer-face"><div class="timer-track"><div><strong id="timer-display">25:00</strong><small id="timer-caption" data-i18n="focusSession">FOCUS SESSION</small></div></div></div><p id="timer-message" class="subline" data-i18n="readyWhenYouAre">Ready when you are.</p><label class="field focus-task"><span data-i18n="whatWorkingOn">What are you working on?</span><input id="focus-task" placeholder="e.g. Review chapter 3"></label><div class="timer-buttons"><button class="primary" id="timer-toggle" data-i18n="startSession">Start session</button><button class="secondary" id="timer-reset" data-i18n="reset">Reset</button></div><p class="focus-total"><span data-i18n="completedSessions">Completed sessions</span> <b id="session-count">0</b> · <span data-i18n="minutesFocused">Minutes focused</span> <b id="minutes-count">0</b></p></article>
+</section>
+
+<section class="view" id="analytics">
+  <div class="page-heading"><p class="eyebrow" data-i18n="seeThePatterns">SEE THE PATTERNS</p><h1 data-i18n="yourAnalytics">Your analytics<span class="brand-dot">.</span></h1><p class="subline" data-i18n="analyticsSub">A simple snapshot of your learning activity.</p></div>
+  <div class="metric-grid"><article class="metric-card"><span data-i18n="tasksCompleted">Tasks completed</span><strong id="analytics-done">0</strong></article><article class="metric-card"><span data-i18n="completionRate">Completion rate</span><strong id="analytics-rate">0%</strong></article><article class="metric-card"><span data-i18n="focusSessions">Focus sessions</span><strong id="analytics-sessions">0</strong></article><article class="metric-card"><span data-i18n="totalFocusMinutes">Total focus minutes</span><strong id="analytics-minutes">0</strong></article></div>
+  <article class="panel"><div class="panel-heading"><div><p class="eyebrow" data-i18n="yourWorkload">YOUR WORKLOAD</p><h2 data-i18n="tasksByStatus">Tasks by status</h2></div></div><div class="bar-chart" id="task-chart"></div></article>
+  <article class="panel"><h2 data-i18n="studyInsights">Study insights</h2><div id="insights-list" class="insights-list"></div></article>
+</section>
+
+<section class="view" id="settings">
+  <div class="page-heading"><p class="eyebrow" data-i18n="yourPreferences">YOUR PREFERENCES</p><h1 data-i18n="settings">Settings<span class="brand-dot">.</span></h1><p class="subline" data-i18n="settingsSub">Choose your language and manage your personal study data.</p></div>
+  <article class="panel settings-panel"><h2 data-i18n="appearanceLanguage">Appearance & language</h2><label class="field"><span data-i18n="interfaceLanguage">Interface language</span><select id="settings-language"><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option></select></label><button class="secondary" id="settings-theme" data-i18n="toggleTheme">Toggle light / dark theme</button></article>
+  <article class="panel settings-panel"><h2 data-i18n="dataManagement">Data management</h2><p class="subline" data-i18n="dataPrivacy">Your data stays in this browser. Export a backup before changing devices or clearing browser data.</p><div class="settings-actions"><button class="primary" id="export-data" data-i18n="exportBackup">Export backup (JSON)</button><label class="secondary file-button"><span data-i18n="importBackup">Import backup</span><input type="file" id="import-data" accept="application/json"></label><button class="danger-button" id="clear-data" data-i18n="clearAllData">Clear all data</button></div></article>
+  <article class="panel settings-panel"><h2 data-i18n="about">About StudyMate TN</h2><p class="subline" data-i18n="aboutText">A free, open-source, offline-first study workspace. No account, no tracking, no subscription.</p><p class="version">STUDYMATE TN · VERSION 2.0 · MIT LICENSE</p></article>
+</section>
+</div>
+<footer>StudyMate TN · <span data-i18n="madeForLearners">Designed for learners, built to grow.</span></footer>
+</main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
