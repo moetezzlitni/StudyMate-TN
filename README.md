@@ -17,6 +17,30 @@ A multilingual, offline-first academic workspace for university students. Built 
 - **Settings:** dark mode, JSON export/import and local data reset.
 - **Languages:** complete interface dictionaries for English, French and Arabic, with RTL layout for Arabic.
 
+## How it fits together
+
+StudyMate keeps the student's workspace in the browser. Its planner, notes, flashcards, timetable and gradebook work together in one interface, while JSON backup lets the student move or restore their data.
+
+```mermaid
+flowchart LR
+    Student --> UI[StudyMate interface]
+    UI --> Dashboard
+    UI --> Courses
+    UI --> Planner
+    UI --> Notes
+    UI --> Flashcards
+    UI --> Timetable
+    UI --> Gradebook
+    Dashboard --> Store[(Browser localStorage)]
+    Courses --> Store
+    Planner --> Store
+    Notes --> Store
+    Flashcards --> Store
+    Timetable --> Store
+    Gradebook --> Store
+    Store --> Export[JSON backup and restore]
+```
+
 ## Run locally
 
 1. Download or clone this repository.
