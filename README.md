@@ -15,7 +15,8 @@ A multilingual, offline-first academic workspace for university students. Built 
 - **Focus room:** 25-minute focus, 5-minute short break and 15-minute long break timer.
 - **Analytics:** task completion and focus-session summaries.
 - **Settings:** dark mode, JSON export/import and local data reset.
-- **Languages:** complete interface dictionaries for English, French and Arabic, with RTL layout for Arabic.
+- **Languages:** interface dictionaries for English, French and Arabic, with RTL layout for Arabic.
+- **Installable PWA:** add StudyMate to a supported device home screen and reopen the cached app shell offline.
 
 ## How it fits together
 
@@ -60,7 +61,7 @@ StudyMate stores your information in the browser's localStorage. There is no bac
 
 - The gradebook calculates weighted averages from the marks and weights entered. University grading rules can vary; confirm official coefficients and pass requirements with your institution.
 - The focus timer records a session when a 25-minute focus block completes.
-- The app is designed to work offline after the files have loaded once, but it does not currently include a service worker or installable PWA manifest.
+- The app shell is available offline after a successful first load. New deployments may require one online visit to refresh the cached files.
 - Arabic RTL layout is supported; some browser-native date/time controls may retain their browser-specific direction.
 
 ## Contributing
