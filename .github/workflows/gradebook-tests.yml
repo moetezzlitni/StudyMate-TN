@@ -1,0 +1,28 @@
+name: Gradebook tests
+
+on:
+  pull_request:
+    paths:
+      - "app.js"
+      - "gradebook.js"
+      - "tests/**"
+      - ".github/workflows/gradebook-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "app.js"
+      - "gradebook.js"
+      - "tests/**"
+      - ".github/workflows/gradebook-tests.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --check app.js
+      - run: node --check gradebook.js
+      - run: node --test tests/gradebook.test.js
