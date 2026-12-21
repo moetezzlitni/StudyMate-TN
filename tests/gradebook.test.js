@@ -50,3 +50,23 @@ test("invalid course coefficients are excluded from overall average", () => {
     ]
   ), 15);
 });
+
+test("blank, null, and boolean marks or weights are not treated as zero", () => {
+  const grades = [
+    { courseId: "math", mark: 10, weight: 1 },
+    { courseId: "math", mark: "", weight: 1 },
+    { courseId: "math", mark: null, weight: 1 },
+    { courseId: "math", mark: false, weight: 1 },
+    { courseId: "math", mark: 20, weight: "" },
+    { courseId: "math", mark: 20, weight: null },
+    { courseId: "math", mark: 20, weight: false }
+  ];
+  assert.equal(courseAverage(grades, "math"), 10);
+});
+
+test("numeric strings from imported data remain supported", () => {
+  assert.equal(courseAverage([
+    { courseId: "math", mark: "12.5", weight: "2" },
+    { courseId: "math", mark: "15", weight: "2" }
+  ], "math"), 13.75);
+});
